@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "description": "Visualize and trace relationships between tracked entities in DHIS2.",
   "private": true,
+  "homepage": "https://github.com/duythai275/relationship-tracing#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duythai275/relationship-tracing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/duythai275/relationship-tracing/issues"
+  },
   "dependencies": {
     "@dhis2/app-runtime": "^3.17.3",
     "@dhis2/d2-i18n": "^1.2.0",

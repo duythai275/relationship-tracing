@@ -129,7 +129,7 @@ The filters and the trace are part of the page address, so a copied link opens t
 
 ## Feedback & Bugs
 
-Feedback, suggestions and bug reports are welcome as [GitHub Issues](https://github.com/chathurawidanage/cor-map/issues).
+Feedback, suggestions and bug reports are welcome as [GitHub Issues](https://github.com/duythai275/relationship-tracing/issues).
 
 ## Development
 
