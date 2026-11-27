@@ -1,19 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Button, IconChevronLeft16, IconChevronRight16, IconCross16 } from '@dhis2/ui'
 import i18n from '../../locales'
+import { formatDate } from './timeline'
 import './TimelineBar.css'
 
 const speeds = [1, 2, 4]
 // Time per step at 1x
 const stepMs = 500
-
-const formatDate = date =>
-    new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-    })
 
 // Slider over the timeline steps (dates), with play / pause and speed.
 // index: current step; TEIs dated after steps[index] are hidden by the parent.

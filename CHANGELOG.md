@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Trace a person
+
+- New **By date** layout in trace mode (switch **Rings | By date**): each TEI is placed at its enrollment date, one row per TEI with the earliest at the top, with a date grid and curved arrows. It shows at a glance where a chain starts and ends, for example A → B → C (traced) → D. The timeline slider draws a dashed line at its date.
+- **Main program only** checkbox in trace mode: shows only the main program TEIs and the traced person. Related or other-program TEIs stay visible only where they link cases (for example a contact between two cases), so chains don't break.
+
 ## 1.0.0
 
 A redesign of how visualizations are configured and loaded, plus new tools to explore and trace the network.

@@ -90,6 +90,10 @@ Open the sidebar's **Trace** tab, enter a TEI's **UID** and the number of **rela
 - The app follows **every** relationship type between tracked entities, not only the visualization's, and ignores the date range and organisation unit.
 - The traced person is in the centre, highlighted in red, with one ring per level.
 - Relationship types that are not in the visualization get their own colors in the legend.
+- Switch the layout with **Rings | By date** (top-right):
+  - **Rings**: the traced person in the centre, one ring per relationship level.
+  - **By date**: each TEI at its enrollment date, one row per TEI with the earliest at the top, so you can see where a chain starts and ends. With the timeline open, a dashed line marks the slider's date.
+- Tick **Main program only** (under the layout switch) to show only the main program's TEIs (for example the cases) and the traced person. Contacts and other people stay visible only where they link two cases, so the chain doesn't break.
 - Click the **Period** tab, or **Back to period view**, to leave trace mode.
 
 ### Timeline

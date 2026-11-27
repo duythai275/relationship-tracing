@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-27T20:13:33.499Z\n"
-"PO-Revision-Date: 2026-11-27T20:13:33.499Z\n"
+"POT-Creation-Date: 2026-11-27T21:32:39.718Z\n"
+"PO-Revision-Date: 2026-11-27T21:32:39.719Z\n"
 
 msgid "Could not load programs and relationship types"
 msgstr "Could not load programs and relationship types"
@@ -121,6 +121,15 @@ msgstr "Edit"
 
 msgid "Downloading data..."
 msgstr "Downloading data..."
+
+msgid "Trace layout"
+msgstr "Trace layout"
+
+msgid "Rings"
+msgstr "Rings"
+
+msgid "By date"
+msgstr "By date"
 
 msgid "Back to period view"
 msgstr "Back to period view"

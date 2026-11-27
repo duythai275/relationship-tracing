@@ -7,7 +7,8 @@ import {
     getVisibleStats,
 } from './timeline'
 
-// Timeline state for a drawn graph. Closes when the graph changes.
+// Timeline state for a drawn graph. Closes when new data is loaded (not when
+// only the layout changes).
 // visibleIds is undefined while the timeline is closed (everything shown);
 // legendStats are the legend counts of what is shown.
 export const useTimeline = (graphConfig, instances, teTemplates) => {
@@ -16,7 +17,7 @@ export const useTimeline = (graphConfig, instances, teTemplates) => {
 
     useEffect(() => {
         setOpen(false)
-    }, [graphConfig])
+    }, [instances])
 
     const nodeDates = useMemo(
         () => graphConfig ? getNodeDates(graphConfig.nodes, graphConfig.edges, instances, teTemplates) : {},

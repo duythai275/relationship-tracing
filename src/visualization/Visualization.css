@@ -78,5 +78,49 @@
     right: 16px;
     z-index: 1;
     display: flex;
+    flex-direction: column;
+    align-items: flex-end;
     gap: 8px;
+    /* Leave room for the search box on the left */
+    max-width: calc(100% - 348px);
+}
+
+/* First row: (Rings | By date,) Timeline, Export. In trace mode the
+   Main program only checkbox sits on a second row below it. */
+.graph-tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+/* In trace mode the timeline bar starts below the two rows of tools */
+.graph-tools-trace ~ .timeline-bar {
+    top: 100px;
+}
+
+/* The layout switch (Rings | By date) has no small size: match the 28px
+   small buttons next to it */
+.graph-tools .segmented-control {
+    box-sizing: border-box;
+    height: 28px;
+}
+
+.graph-tools .segmented-control .segment {
+    padding: 4px 10px;
+    line-height: 16px;
+    min-width: 0;
+}
+
+/* A checkbox framed like the 28px small buttons next to it */
+.graph-tools-checkbox {
+    box-sizing: border-box;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    border: 1px solid #a0adba;
+    border-radius: 4px;
+    background: #fff;
 }

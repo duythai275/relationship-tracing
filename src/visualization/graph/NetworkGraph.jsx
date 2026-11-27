@@ -3,6 +3,7 @@ import { Loader } from "../../shared/Loader.jsx";
 import { Network } from "vis-network";
 import { DataSet } from "vis-data";
 import i18n from "../../locales";
+import { daysBetween, formatDate } from "../timeline/timeline";
 
 const graphOptions = {
     interaction: {
@@ -80,6 +81,58 @@ const drawRings = (ctx, rings) => {
     ctx.restore();
 };
 
+const tickLabel = (date, stepDays) =>
+    new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, {
+        ...(stepDays < 30 && { day: "numeric" }),
+        month: "short",
+        ...(stepDays >= 30 && { year: "numeric" }),
+        timeZone: "UTC",
+    });
+
+// Background of the timeline layout: shaded rows, a date grid with labels
+// along the top, and a dashed line at the timeline slider's date
+const drawTimelineAxis = (ctx, axis, currentDate) => {
+    const { start, end, pxPerDay, rowHeight, rowCount, ticks, stepDays } = axis;
+    const left = -80;
+    const right = daysBetween(start, end) * pxPerDay + 80;
+    const top = -rowHeight / 2;
+    const bottom = (rowCount - 0.5) * rowHeight;
+    ctx.save();
+    ctx.fillStyle = "#f5f6f7";
+    for (let row = 0; row < rowCount; row += 2) {
+        ctx.fillRect(left, row * rowHeight - rowHeight / 2, right - left, rowHeight);
+    }
+    ctx.strokeStyle = "#e0e4e8";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#4a5768";
+    ctx.font = "14px Roboto, sans-serif";
+    ctx.textAlign = "center";
+    ticks.forEach(({ x, date }) => {
+        ctx.beginPath();
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, bottom);
+        ctx.stroke();
+        ctx.fillText(tickLabel(date, stepDays), x, top - 12);
+    });
+    if (currentDate) {
+        const x = daysBetween(start, currentDate) * pxPerDay;
+        ctx.strokeStyle = "#2b61b3";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(x, top - 30);
+        ctx.lineTo(x, bottom);
+        ctx.stroke();
+    }
+    ctx.restore();
+};
+
+// Timeline layout: the node's date on a second line under its label
+const withTimelineLabel = node =>
+    node.timelineDate
+        ? { ...node, label: [node.label, formatDate(node.timelineDate)].filter(Boolean).join("\n") }
+        : node;
+
 const edgeStyle = (edge, faded) => ({
     id: edge.id,
     color: { color: faded ? fadedEdge : edge.color },
@@ -93,10 +146,16 @@ const edgeStyle = (edge, faded) => ({
 // canvasRef: a ref that is given a function returning the graph's canvas.
 // rings: [{ level, radius, unreached }] in trace mode. Nodes then have fixed
 // x/y positions (no physics) and a dashed circle is drawn for each ring.
+// timelineAxis: trace mode's timeline layout (see graph/timelineLayout.js);
+// nodes have fixed positions and the date grid is drawn behind them.
+// currentDate: the timeline slider's date, drawn as a dashed line on the axis.
 // visibleIds: Set of node ids to show (timeline), or undefined to show all.
 // Other nodes and their edges are hidden in place, the layout doesn't change.
 // onLayoutDone: called with `nodes` once their positions are final.
-export const NetworkGraph = ({ nodes, edges, onNodeClick, focus, zoomRequest, canvasRef, rings, visibleIds, onLayoutDone }) => {
+export const NetworkGraph = ({
+    nodes, edges, onNodeClick, focus, zoomRequest, canvasRef,
+    rings, timelineAxis, currentDate, visibleIds, onLayoutDone,
+}) => {
     const containerRef = useRef(null);
     const networkRef = useRef(null);
     const dataRef = useRef(null);
@@ -107,6 +166,8 @@ export const NetworkGraph = ({ nodes, edges, onNodeClick, focus, zoomRequest, ca
     const hiddenRef = useRef(new Set());
 
     const onLayoutDoneRef = useRef(onLayoutDone);
+    const currentDateRef = useRef(currentDate);
+    currentDateRef.current = currentDate;
     onNodeClickRef.current = onNodeClick;
     onLayoutDoneRef.current = onLayoutDone;
     if (canvasRef) {
@@ -116,9 +177,10 @@ export const NetworkGraph = ({ nodes, edges, onNodeClick, focus, zoomRequest, ca
     useEffect(() => {
         if (!containerRef.current) return;
 
-        const data = { nodes: new DataSet(nodes), edges: new DataSet(edges) };
+        const data = { nodes: new DataSet(nodes.map(withTimelineLabel)), edges: new DataSet(edges) };
         setStabilizing(true);
-        const options = rings ? { ...graphOptions, physics: false } : graphOptions;
+        const fixedLayout = !!(rings || timelineAxis);
+        const options = fixedLayout ? { ...graphOptions, physics: false } : graphOptions;
         const network = new Network(containerRef.current, data, options);
         networkRef.current = network;
         hiddenRef.current = new Set();
@@ -128,8 +190,12 @@ export const NetworkGraph = ({ nodes, edges, onNodeClick, focus, zoomRequest, ca
             onNodeClickRef.current(clicked.length > 0 ? clicked[0] : null);
         });
 
-        if (rings) {
-            network.on("beforeDrawing", ctx => drawRings(ctx, rings));
+        if (fixedLayout) {
+            if (rings) {
+                network.on("beforeDrawing", ctx => drawRings(ctx, rings));
+            } else {
+                network.on("beforeDrawing", ctx => drawTimelineAxis(ctx, timelineAxis, currentDateRef.current));
+            }
             network.fit();
             setStabilizing(false);
             onLayoutDoneRef.current?.(nodes);
@@ -144,7 +210,14 @@ export const NetworkGraph = ({ nodes, edges, onNodeClick, focus, zoomRequest, ca
         }
 
         return () => network.destroy();
-    }, [nodes, edges, rings]);
+    }, [nodes, edges, rings, timelineAxis]);
+
+    // Move the dashed date line with the timeline slider
+    useEffect(() => {
+        if (timelineAxis) {
+            networkRef.current?.redraw();
+        }
+    }, [currentDate, timelineAxis]);
 
     useEffect(() => {
         const network = networkRef.current;

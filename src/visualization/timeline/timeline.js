@@ -3,14 +3,23 @@
  * date. Dates are YYYY-MM-DD strings, so they compare as text. */
 
 import { OTHER_GROUP } from '../../data/lookup'
-import { countTei } from '../graph/createVisJsConfig'
+import { countTei } from '../graph/stats'
 
 const dayMs = 24 * 60 * 60 * 1000
+
+// '2026-10-12' -> 'Oct 12, 2026' (in the user's locale)
+export const formatDate = date =>
+    new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+    })
 
 export const addDays = (date, days) =>
     new Date(Date.parse(`${date}T00:00:00Z`) + days * dayMs).toISOString().slice(0, 10)
 
-const daysBetween = (start, end) =>
+export const daysBetween = (start, end) =>
     Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / dayMs)
 
 const earliest = dates => dates.filter(Boolean).sort()[0]

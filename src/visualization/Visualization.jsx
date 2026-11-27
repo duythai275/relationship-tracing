@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataEngine } from '@dhis2/app-runtime';
+import { Checkbox, SegmentedControl } from '@dhis2/ui';
 import i18n from '../locales';
 import "./Visualization.css";
 import { Loader } from '../shared/Loader.jsx';
@@ -7,6 +8,7 @@ import { useRelationshipTypes } from '../data/useRelationshipTypes';
 import { useGraphData } from './graph/useGraphData';
 import { createVisJsConfig } from './graph/createVisJsConfig';
 import { getCluster } from './graph/clusters';
+import { keepMainProgramChain } from './graph/mainProgramChain';
 import { NetworkGraph } from './graph/NetworkGraph.jsx';
 import { getTeiProgram } from './describeTei';
 import { VisualizationAlerts } from './VisualizationAlerts.jsx';
@@ -26,20 +28,30 @@ import { TEIDetailsModal } from './card/TEIDetailsModal.jsx';
 // trace: { tei, hops } in trace mode, which ignores `parameters`.
 export const Visualization = ({ visualization, programs, parameters, trace, onTrace, onExitTrace }) => {
     const engine = useDataEngine()
-    const { data, error } = useGraphData(engine, visualization, parameters, trace)
+    const { data: loadedData, error } = useGraphData(engine, visualization, parameters, trace)
+    // Trace mode: only the main program TEIs and the TEIs linking them
+    const [mainProgramOnly, setMainProgramOnly] = useState(false)
+    const data = useMemo(
+        () => trace && mainProgramOnly && loadedData?.instances
+            ? { ...loadedData, instances: keepMainProgramChain(loadedData.instances, trace.tei) }
+            : loadedData,
+        [loadedData, trace, mainProgramOnly]
+    )
     const relationshipTypes = useRelationshipTypes()
     const attributeNames = useMemo(() => getAttributeNames(programs), [programs])
 
     const [focusedId, setFocusedId] = useState(undefined)
     const [zoomRequest, setZoomRequest] = useState(undefined)
     const [detailsTei, setDetailsTei] = useState(undefined)
+    // Trace mode layout: 'rings' (by relationship level) or 'timeline' (by date)
+    const [traceLayout, setTraceLayout] = useState('rings')
     // The nodes whose layout is finished; the timeline waits for it
     const [layoutDoneFor, setLayoutDoneFor] = useState(undefined)
     const getCanvas = useRef(undefined)
 
     const graphConfig = useMemo(
-        () => data && !data.tooLarge && !data.rootNotFound && createVisJsConfig(visualization, data, trace),
-        [visualization, data, trace]
+        () => data && !data.tooLarge && !data.rootNotFound && createVisJsConfig(visualization, data, trace, traceLayout),
+        [visualization, data, trace, traceLayout]
     )
     const drawn = !!graphConfig && graphConfig.nodes.length > 0
     const layoutReady = !!graphConfig && layoutDoneFor === graphConfig.nodes
@@ -115,6 +127,7 @@ export const Visualization = ({ visualization, programs, parameters, trace, onTr
                 zoomRequest={zoomRequest}
                 canvasRef={getCanvas}
                 visibleIds={visibleIds}
+                currentDate={timeline.active ? timeline.steps[timeline.index] : undefined}
                 onLayoutDone={setLayoutDoneFor}
                 {...graphConfig}
             />
@@ -124,13 +137,39 @@ export const Visualization = ({ visualization, programs, parameters, trace, onTr
                 attributeNames={attributeNames}
                 onSelect={selectTei}
             />
-            <div className="graph-tools">
-                <TimelineButton timeline={timeline} layoutReady={layoutReady} />
-                <ExportMenu
-                    onExportPNG={exports.exportPNG}
-                    onExportTeis={exports.exportTeis}
-                    onExportRelationships={exports.exportRelationships}
-                />
+            <div className={trace ? 'graph-tools graph-tools-trace' : 'graph-tools'}>
+                <div className="graph-tools-row">
+                    {trace && (
+                        <SegmentedControl
+                            ariaLabel={i18n.t('Trace layout')}
+                            options={[
+                                { label: i18n.t('Rings'), value: 'rings' },
+                                { label: i18n.t('By date'), value: 'timeline' },
+                            ]}
+                            selected={traceLayout}
+                            onChange={({ value }) => setTraceLayout(value)}
+                        />
+                    )}
+                    <TimelineButton timeline={timeline} layoutReady={layoutReady} />
+                    <ExportMenu
+                        onExportPNG={exports.exportPNG}
+                        onExportTeis={exports.exportTeis}
+                        onExportRelationships={exports.exportRelationships}
+                    />
+                </div>
+                {trace && (
+                    <div
+                        className="graph-tools-checkbox"
+                        title={i18n.t('Show only main program TEIs, and the TEIs that link them')}
+                    >
+                        <Checkbox
+                            dense
+                            label={i18n.t('Main program only')}
+                            checked={mainProgramOnly}
+                            onChange={({ checked }) => setMainProgramOnly(checked)}
+                        />
+                    </div>
+                )}
             </div>
             {timeline.active && (
                 <TimelineBar

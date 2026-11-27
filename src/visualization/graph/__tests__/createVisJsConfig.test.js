@@ -80,6 +80,31 @@ describe('createVisJsConfig', () => {
         expect(nodes.find(node => node.id === 'contact1').shadow).toBeUndefined()
     })
 
+    it('lays out a trace by date when asked, keeping labels plain', () => {
+        const dated = {
+            case1: { ...instances.case1, enrolledAt: { p0: '2026-03-01' } },
+            contact1: { ...instances.contact1, enrolledAt: { p1: '2026-03-08' } },
+            other1: { ...instances.other1, enrolledAt: {} },
+        }
+        const viz = {
+            ...visualization,
+            teTemplates: [{ ...visualization.teTemplates[0], program: 'p0' }, { ...visualization.teTemplates[1], program: 'p1' }],
+        }
+        const config = createVisJsConfig(viz, { instances: dated }, { tei: 'case1' }, 'timeline')
+        const byId = Object.fromEntries(config.nodes.map(node => [node.id, node]))
+        expect(config.rings).toBeUndefined()
+        expect(config.timelineAxis.start).toBe('2026-03-01')
+        expect(byId.case1).toMatchObject({ x: 0, y: 0, timelineDate: '2026-03-01', label: 'Ana | C1' })
+        expect(byId.contact1.x).toBeGreaterThan(0)
+        expect(config.edges[0].smooth).toMatchObject({ type: 'cubicBezier', forceDirection: 'horizontal' })
+    })
+
+    it('uses rings in trace mode by default', () => {
+        const config = createVisJsConfig(visualization, { instances }, { tei: 'case1' })
+        expect(config.rings.length).toBeGreaterThan(0)
+        expect(config.timelineAxis).toBeUndefined()
+    })
+
     it('rings main program TEIs in the filter and counts both kinds', () => {
         const { nodes, stats } = createVisJsConfig(visualization, {
             instances: {

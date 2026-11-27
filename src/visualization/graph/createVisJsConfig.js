@@ -1,23 +1,14 @@
 import { OTHER_GROUP } from '../../data/lookup';
 import { getTraceLayout } from './traceLayout';
+import { getTimelineLayout } from './timelineLayout';
+import { countTei } from './stats';
+import { getNodeDates } from '../timeline/timeline';
 
 export const otherGroupColor = '#9e9e9e'
 
-// Period view: main program TEIs that match the filter get a thin dark ring;
-// main program TEIs only drawn because they are related don't.
-// Their counts are in stats under these keys.
+// Period view: main program TEIs that match the filter get a thin dark ring
 export const inFilterBorderColor = '#212934'
-export const IN_FILTER = 'mainInFilter'
-export const OUTSIDE_FILTER = 'mainOutsideFilter'
-
-// Adds a TEI to the legend counts (graph and timeline)
-export const countTei = (stats, tei) => {
-    stats[tei.group] = (stats[tei.group] || 0) + 1
-    if (tei.inFilter !== undefined) {
-        const key = tei.inFilter ? IN_FILTER : OUTSIDE_FILTER
-        stats[key] = (stats[key] || 0) + 1
-    }
-}
+export { IN_FILTER, OUTSIDE_FILTER, countTei } from './stats'
 
 // The traced TEI: thick red border with a glow, whatever its program color
 export const tracedNodeColor = '#d32f2f'
@@ -51,7 +42,8 @@ const getLabel = (tei, template) =>
 // trace: { tei } in trace mode. Then every TEI -> TEI relationship type is
 // drawn (types that are not selected get the next colors, in the order they
 // are found), every TEI is shown and the traced TEI has a thick border.
-export const createVisJsConfig = (visualization, { instances }, trace) => {
+// traceLayout (trace mode only): 'rings' (default) or 'timeline'
+export const createVisJsConfig = (visualization, { instances }, trace, traceLayout = 'rings') => {
     const selectedRTs = new Set(visualization.selectedRTs)
     // Selected types first, so they keep the same colors as in the period view
     const edgeTypes = [...visualization.selectedRTs]
@@ -117,13 +109,32 @@ export const createVisJsConfig = (visualization, { instances }, trace) => {
         countTei(stats, tei)
     })
 
-    // Trace mode: fixed rings around the traced TEI. The period view is laid
-    // out by vis-network's physics.
+    // Trace mode: fixed positions, as rings around the traced TEI or on a
+    // timeline (x = date, one row per TEI). The period view is laid out by
+    // vis-network's physics.
     let rings
+    let timelineAxis
     if (trace) {
-        const layout = getTraceLayout(nodes.map(node => node.id), edges, trace.tei)
-        nodes.forEach(node => Object.assign(node, layout.positions[node.id]))
-        rings = layout.rings
+        const ids = nodes.map(node => node.id)
+        const timeline = traceLayout === 'timeline' &&
+            getTimelineLayout(ids, edges, trace.tei, getNodeDates(nodes, edges, instances, visualization.teTemplates))
+        if (timeline) {
+            timelineAxis = timeline.axis
+            nodes.forEach(node => {
+                Object.assign(node, timeline.positions[node.id])
+                // Shown under the label by NetworkGraph; `label` stays the
+                // plain name for the card, search and exports
+                node.timelineDate = timeline.dates[node.id]
+            })
+            // Curved arrows that leave and enter nodes sideways
+            edges.forEach(edge => {
+                edge.smooth = { enabled: true, type: 'cubicBezier', forceDirection: 'horizontal', roundness: 0.6 }
+            })
+        } else {
+            const layout = getTraceLayout(ids, edges, trace.tei)
+            nodes.forEach(node => Object.assign(node, layout.positions[node.id]))
+            rings = layout.rings
+        }
     }
 
     return {
@@ -133,5 +144,6 @@ export const createVisJsConfig = (visualization, { instances }, trace) => {
         edgeStats,
         edgeTypes,
         rings,
+        timelineAxis,
     }
 }
