@@ -1,81 +1,158 @@
-# Relationship Tracing App
+# Relationship Tracing
 
-A tracked entity instance relationship visualization app for [DHIS2](https://dhis2.org).
+A [DHIS2](https://dhis2.org) app that shows the relationships between tracked entities (TEIs) as an interactive network graph: for example cases and their contacts, how clusters form, and how a chain of transmission spreads over time.
 
-An extensive user guide is available [in the docs folder](./docs). See the [changelog](./CHANGELOG.md) for what's new in each version.
+![Relationship Tracing screenshot](./docs/rel-map-screenshot.png)
 
-![Relationship Map Screenshot](./docs/rel-map-screenshot.png)
+## Features
 
-## Background
+- **Network graph** of a main program's TEIs (for example cases) and the TEIs related to them (for example contacts), filtered by enrollment period and organisation unit.
+- **Trace a person**: everyone connected to one TEI, through any relationship type, up to the number of levels you choose.
+- **Timeline**: play the network over enrollment dates and watch it grow.
+- **TEI card**: click a node to see its UID, enrollment date, key attributes and data elements, and the people it is linked to.
+- **Search** any attribute value, **cluster focus**, colored lines per relationship type, and a legend with counts.
+- **Export** the graph as an image (PNG), or the TEIs and relationships as CSV files.
+- Shareable links: the filters and the trace are part of the URL.
 
-The COVID-19 pandemic has challenged health systems around the globe in the first half of 2020 with its rapid spread across countries, affecting the lives and health of millions of people worldwide. Health authorities require rapid public health measures to contain the disease and reduce its negative impact. Quality health information has become the key to this entire process. 
+See the [changelog](./CHANGELOG.md) for what changed in each version.
 
-Sri Lanka was one of the first countries to adopt DHIS2 for COVID-19 surveillance in the world. In the process of customizing DHIS2 for case-based surveillance in COVID-19, contact tracing was highlighted as a main requirement. The DHIS2 data model has significant capacity to cater to case-based surveillance and contact tracing with the DHIS2 tracker functionality. However, the Ministry of Health wanted to have a visualization for public health interventions as well as epidemiological investigations which could demonstrate the possible spread of disease across a cohort of cases and their contacts. Since the native DHIS2 did not have functionality to output this visualization, HISP Sri Lanka ventured into developing a DHIS2 custom web app which works within the DHIS2 instance.
+## Requirements
 
-The app was initially developed by @chathurawidanage of HISP Sri Lanka and was further modified to support the generic use case of relationship mapping in case-based surveillance by @amcgee of UiO with input from DHIS2 experts.
+- **DHIS2 2.41 or later.** The app uses the tracker API (`tracker/trackedEntities`).
+- One or more **tracker programs** with registered TEIs.
+- **Relationship types** between tracked entities, configured in DHIS2, and relationships recorded between TEIs.
 
-## Prerequisites
+Optional settings in DHIS2 that the app uses:
 
-The relationship tracing in this app depends on the relationship model in DHIS2. Therefore, it is required to configure and add relationships in DHIS2 prior to obtaining outputs using this app.
-- DHIS2 version 2.41 or later
-- Existing tracker program/s with tracked entity instances registered in the system
-- Relationship types between tracked entities, configured in DHIS2
-- Relationships linking tracked entity instances
-
-Optional, for the TEI card in the sidebar:
-- Program attributes marked **Display in list** are shown on the card
-- Data elements marked **Display in reports** are shown on the card, from the first event of the enrollment
-- The relationship types' **from/to names** (for example "Has contact" / "Contact of") are used to describe each connection
+| Setting | Where | Used for |
+|---|---|---|
+| **Display in list** | Program → attributes | Attributes shown on the TEI card |
+| **Display in reports** | Program stage → data elements | Data elements shown on the TEI card (from the first event of the enrollment) |
+| **From/to name** | Relationship type | How a connection is described on the card, for example "Has contact" / "Contact of" |
+| **Related program** | Program | Used as the related program when a relationship type only names a tracked entity type |
 
 ## Installation
 
-This app is available on [the DHIS2 App Hub](https://apps.dhis2.org/app/d98a5f71-92ed-4e49-a3d5-878d18af1b1f) and can also be installed directly from the App Management app in DHIS2 instances version 2.41 and above.
+Install the app from the [DHIS2 App Hub](https://apps.dhis2.org) through the App Management app, or build it yourself (see [Development](#development)) and upload the `.zip` file in App Management.
 
-Visualizations saved with an earlier version of the app are converted to the new format automatically the first time they are opened.
+### Upgrading from version 0.x
 
-## Using the app
+- Saved visualizations are **converted to the new format automatically** the first time they are opened. If the app cannot find a main program for an old visualization, it asks you to edit it and select one.
+- Links saved with the old per-program dates no longer work; select the period again.
+- Version 1.0.0 requires DHIS2 2.41 or later.
+
+## User guide
+
+### Key concepts
+
+- **Main program**: the program you start from, for example the cases program. The period and organisation unit filters apply to it.
+- **Related programs**: added automatically from the selected relationship types: the program on the other side of each type that involves the main program (for example contacts). Each has its own color.
+- **Other program** (grey nodes): related TEIs that are not enrolled in any of the visualization's programs. They mostly appear in trace mode, which follows every relationship type.
+- **Period view**: the graph for a date range and an organisation unit.
+- **Trace mode**: the graph around one TEI, ignoring the date range and organisation unit.
 
 ### Create a visualization
 
-1. Click **New Visualization** and give it a name.
-2. Select the **relationship types** to show (relationships between tracked entities).
-3. Select the **main program**, for example the cases program. The **related programs** (for example contacts) are added automatically from the other side of the selected relationship types. Set a name, a color and the label attributes for each.
-4. Choose whether to hide TEIs without relationships and whether to draw bi-directional arrows, then **Save**.
+1. On the start page, click **New Visualization** and give it a name.
+2. Select the **relationship types** to show.
+3. Select the **main program**. The related programs are added automatically and list the relationship types that link them. For each program, set a name, a color and, optionally, the attributes shown as the node label.
+4. Choose whether to **hide TEIs without relationships** and whether to draw **bi-directional arrows**, then click **Save**.
 
-### Explore the graph
+To change a visualization later, open it and click **Edit**.
 
-- **Period** tab: select an **enrollment date range** (main program) and an **organisation unit**, then click **Update**. The graph shows the main program's TEIs enrolled in that period and the TEIs directly related to them. The filters are part of the URL, so you can share the link.
-- **Legend**: the number of TEIs per program and of relationships per type. Each relationship type has its own line color.
-- **Search** (top-left): find a TEI by any attribute value.
-- **Click a node**: its cluster is highlighted and a card shows the TEI's UID, enrollment date, key attributes and data elements, and the TEIs it is linked to. **Show details** shows all attributes and opens the TEI in Capture.
-- **Timeline** (top-right): play the network over enrollment dates to see how it grew.
-- **Export** (top-right): the graph as an image (PNG), or the TEIs and relationships as CSV files. The CSV files contain personal data.
+### Period view
+
+In the sidebar's **Period** tab, select an **enrollment date range** and an **organisation unit**, then click **Update**.
+
+How the data is loaded:
+
+1. The **main program's TEIs** enrolled in the date range, in the organisation unit or below it, with any enrollment status (at most 3,000).
+2. The TEIs **one relationship away** from them, through the selected relationship types, **whatever their enrollment date or organisation unit**.
+
+Main program TEIs that match the filter have a **thin dark ring**. Main program TEIs without the ring are only shown because they are related to one that matches (for example a case enrolled before the period); the legend counts them separately.
+
+### Working with the graph
+
+- **Click a node** to focus its cluster: everything connected to it stays visible and the rest fades. Press **Esc** or click empty space to clear.
+- The **TEI card** in the sidebar shows:
+  - the TEI's **UID** (with a Copy button) and enrollment date,
+  - the program attributes marked **Display in list**,
+  - the data elements marked **Display in reports** from the first event of the enrollment (not shown when that event's stage is repeatable),
+  - the **connections**: the TEIs it is linked to and how; click one to jump to it.
+- Card buttons: **Show details** (all attributes, and **Open in Capture**), **Zoom to cluster**, and **Trace all connections**.
+- **Search** (top-left) finds TEIs in the graph by any attribute value.
+- The **legend** (bottom-right) shows the number of TEIs per program and of relationships per type. Each relationship type has its own line color.
 
 ### Trace a person
 
-From the **Trace** tab, enter a TEI's UID and the number of relationship levels to follow (default 2), or click **Trace all connections** on a TEI's card. The app follows every relationship type, ignoring the date range and organisation unit, and draws the traced person in the centre with one ring per level.
+Open the sidebar's **Trace** tab, enter a TEI's **UID** and the number of **relationship levels** (1 to 5, or all; default 2), and click **Trace**. You can also click **Trace all connections** on a TEI's card.
+
+- The app follows **every** relationship type between tracked entities, not only the visualization's, and ignores the date range and organisation unit.
+- The traced person is in the centre, highlighted in red, with one ring per level.
+- Relationship types that are not in the visualization get their own colors in the legend.
+- Click the **Period** tab, or **Back to period view**, to leave trace mode.
+
+### Timeline
+
+Click **Timeline** (top-right) to open the timeline bar.
+
+- **Play** the network over enrollment dates at 1×, 2× or 4× speed, or move the slider to any date.
+- TEIs appear on their enrollment date; a relationship appears when both its TEIs are shown.
+- Steps are one day, one week or one month, depending on the length of the period.
+- The legend counts follow the timeline. Works in the period view and in trace mode.
+
+### Export
+
+Click **Export** (top-right):
+
+- **Image (PNG)**: the graph as shown, with the legend.
+- **TEIs (CSV)**: program, role, number of relationships, cluster number and size, and all attributes.
+- **Relationships (CSV)**: relationship type and both TEIs.
+
+The CSV files contain personal data: store and share them accordingly.
+
+### Sharing links
+
+The filters and the trace are part of the page address, so a copied link opens the same graph:
+
+- Period view: `#/visualization/<id>?startDate=2026-01-01&endDate=2026-01-31&ou=<org unit UID>`
+- Trace mode: `...&tei=<TEI UID>&hops=2`
+
+### Limits and messages
+
+| Message | Meaning |
+|---|---|
+| *Showing 3,000 of N instances…* | More than 3,000 main program TEIs match the filter. Select a shorter period or a smaller organisation unit. |
+| *Too many instances to draw…* | The graph would have more than 10,000 TEIs. |
+| *N related instances could not be loaded…* | Related TEIs you cannot access, usually because of sharing or organisation unit access. |
+| *Stopped after N levels…* | A trace would have more than 10,000 TEIs; the levels found so far are shown. |
 
 ## Feedback & Bugs
 
-We welcome feedback, suggestions, and collaboration to improve the app!  Any feedback or suggestions can be submitted as [GitHub Issues](https://github.com/chathurawidanage/cor-map/issues)
+Feedback, suggestions and bug reports are welcome as [GitHub Issues](https://github.com/chathurawidanage/cor-map/issues).
 
 ## Development
 
-Install local dependencies with `yarn install`
+```bash
+yarn install     # install dependencies
+yarn start       # development server at http://localhost:3000
+yarn test        # unit tests
+yarn build       # production build
+```
 
-You can start the application locally in development mode by running `yarn start`. Run the unit tests with `yarn test`.  The application should open on `localhost:3000` and present a dialog which allows you to select the target DHIS2 server and log in with credentials.
+`yarn start` opens a dialog to select the DHIS2 server and log in. The server you select is remembered; log out from the header bar to switch to another server.
 
-> NOTE: Login will fail if the domain `http://localhost:3000` isn't listed in the CORS whitelist for the given DHIS2 instance!  The CORS whitelist can be edited from the System Settings application, under the Access tab.  You can also use wildcards, for instance `http://localhost:*` if you'd like.
+> **Note:** login fails unless `http://localhost:3000` is in the DHIS2 instance's CORS allowlist (System Settings → Access). Wildcards such as `http://localhost:*` work too.
 
-The server you select is "sticky", so the next time you visit `http://localhost:3000` it will use an active session for the selected server (if one exists).  To clear this, simply log out from the link in the Headerbar, return to `http://localhost:3000`, and log in to a different server.
+`yarn build` creates static files in `build/app` and a `.zip` file in `build/bundle` that can be uploaded in the App Management app or to the [DHIS2 App Hub](https://apps.dhis2.org).
 
 ### Project structure
 
-The source is grouped by feature: each folder holds a feature's components, logic, state hooks, styles and tests.
+The source is grouped by feature: each folder holds a feature's components, logic, state hooks, styles and tests (`__tests__/`).
 
 ```
 src/
-  pages/           one file per screen (start, configuration, visualization)
+  pages/           one file per screen: start, configuration, visualization
   data/            DHIS2 API access: queries, fetching, DataStore
   configuration/   creating and editing a visualization
   visualization/   the graph screen: graph/, sidebar/, search/, timeline/, export/, legend/, card/
@@ -84,12 +161,18 @@ src/
 
 See [CLAUDE.md](./CLAUDE.md) for a detailed description of the architecture and data flow.
 
-### Production Build
+Visualizations are stored in the DHIS2 DataStore, namespace `CONTACT_TRACING_APP`.
 
-You can create a production build simply by running:
+## Background
 
-```
-> yarn build
-```
+The COVID-19 pandemic challenged health systems around the globe in 2020. Health authorities needed rapid public health measures to contain the disease, and quality health information was key to this process.
 
-This creates a set of static files in `build/app` and also automatically generates a flat `.zip` file in `build/bundle` which can be uploaded directly to a DHIS2 instance using the App Management App, or uploaded to the [DHIS2 App Hub](https://apps.dhis2.org).
+Sri Lanka was one of the first countries to adopt DHIS2 for COVID-19 surveillance. Contact tracing was a main requirement, and the Ministry of Health wanted a visualization for public health interventions and epidemiological investigations that could show the possible spread of disease across a cohort of cases and their contacts. As DHIS2 did not have this functionality, HISP Sri Lanka developed this app to run within DHIS2.
+
+The app was initially developed by @chathurawidanage of HISP Sri Lanka and was then generalised to relationship mapping in case-based surveillance by @amcgee of UiO, with input from DHIS2 experts. Version 1.0.0 was redesigned by Thai Nguyen.
+
+## Authors
+
+- **Thai Nguyen**, author and maintainer
+- **Chathura Widanage**, original author (HISP Sri Lanka)
+- **Austin McGee**, contributor (UiO)
