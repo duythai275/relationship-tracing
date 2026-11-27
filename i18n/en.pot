@@ -5,163 +5,420 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2021-04-05T16:22:44.020Z\n"
-"PO-Revision-Date: 2021-04-05T16:22:44.020Z\n"
+"POT-Creation-Date: 2026-11-27T19:16:00.883Z\n"
+"PO-Revision-Date: 2026-11-27T19:16:00.884Z\n"
 
-msgid "No saved visualizations found, use the button below to create one!"
-msgstr ""
+msgid "Could not load programs and relationship types"
+msgstr "Could not load programs and relationship types"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "This program is not linked by any selected relationship type"
+msgstr "This program is not linked by any selected relationship type"
 
 msgid "Configure Visualization"
-msgstr ""
+msgstr "Configure Visualization"
 
 msgid "Step 1"
-msgstr ""
+msgstr "Step 1"
 
 msgid "Unnamed Visualization"
-msgstr ""
+msgstr "Unnamed Visualization"
 
 msgid "Give your visualization a name"
-msgstr ""
+msgstr "Give your visualization a name"
 
 msgid "Step 2"
-msgstr ""
+msgstr "Step 2"
 
 msgid "Select the relationships"
-msgstr ""
+msgstr "Select the relationships"
 
 msgid "Step 3"
-msgstr ""
+msgstr "Step 3"
 
-msgid "Define Tracked Entity Templates"
+msgid ""
+"Select the main program. Related programs are added automatically from the "
+"selected relationships."
 msgstr ""
-
-msgid "+ Add Template"
-msgstr ""
+"Select the main program. Related programs are added automatically from the "
+"selected relationships."
 
 msgid "Step 4"
-msgstr ""
-
-msgid "Map the Templates to Relationships"
-msgstr ""
-
-msgid "Step 5"
-msgstr ""
+msgstr "Step 4"
 
 msgid "Hide instances with no relationships"
-msgstr ""
+msgstr "Hide instances with no relationships"
 
 msgid "Use bi-directional arrows ( <---> )"
-msgstr ""
+msgstr "Use bi-directional arrows ( <---> )"
 
 msgid "Save"
-msgstr ""
+msgstr "Save"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Cancel"
 
-msgid "Template for 'from'"
-msgstr ""
+msgid "{{name}} (any program)"
+msgstr "{{name}} (any program)"
 
-msgid "Template for 'to'"
-msgstr ""
+msgid "Main program"
+msgstr "Main program"
+
+msgid "Related program"
+msgstr "Related program"
 
 msgid "Template name"
-msgstr ""
+msgstr "Template name"
 
 msgid "Program"
-msgstr ""
+msgstr "Program"
+
+msgid "Linked by"
+msgstr "Linked by"
 
 msgid "Show Node Label"
-msgstr ""
+msgstr "Show Node Label"
 
 msgid "Node Label Attributes"
-msgstr ""
+msgstr "Node Label Attributes"
 
-msgid "Delete"
-msgstr ""
+msgid "Could not save the visualization. {{message}}"
+msgstr "Could not save the visualization. {{message}}"
 
 msgid "Saved Visualizations"
-msgstr ""
+msgstr "Saved Visualizations"
 
 msgid "New Visualization"
-msgstr ""
+msgstr "New Visualization"
+
+msgid "No saved visualizations found, use the button below to create one!"
+msgstr "No saved visualizations found, use the button below to create one!"
 
 msgid ""
 "Are you sure you want to delete the visualization \"{{ name }}\"?  This "
 "cannot be undone."
 msgstr ""
+"Are you sure you want to delete the visualization \"{{ name }}\"?  This "
+"cannot be undone."
 
 msgid "Loading visualization..."
-msgstr ""
+msgstr "Loading visualization..."
 
 msgid "An error occurred!"
-msgstr ""
-
-msgid "Last updated {{- timeAgo}}"
-msgstr ""
-
-msgid "Please generate analytics tables"
-msgstr ""
-
-msgid "learn more"
-msgstr ""
-
-msgid "The analytics tables were last updated at {{time}} on {{date}}"
-msgstr ""
-
-msgid "Male"
-msgstr ""
-
-msgid "Female"
-msgstr ""
-
-msgid "Building relationship graph..."
-msgstr ""
-
-msgid "An unknown error occurred!"
-msgstr ""
-
-msgid "Enrolled programs"
-msgstr ""
-
-msgid "Open in Tracker Capture"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Downloading data..."
-msgstr ""
-
-msgid "No relationships found for the selected program enrollment period."
-msgstr ""
+msgstr "An error occurred!"
 
 msgid ""
-"Too many tracked entity instances were found for the selected program "
-"enrollment start and end dates.  This visualization may be missing some "
-"instances and relationships."
+"This visualization has no main program. Edit it and select a main program "
+"to continue."
 msgstr ""
-
-msgid "Select a smaller date range and click update to try again."
-msgstr ""
-
-msgid "Enrollment start date"
-msgstr ""
-
-msgid "Enrollment end date"
-msgstr ""
-
-msgid "Update"
-msgstr ""
-
-msgid "Click on a node in the graph to see details about the TEI"
-msgstr ""
-
-msgid "Select a date range and click Update to begin"
-msgstr ""
-
-msgid "All visualizations"
-msgstr ""
+"This visualization has no main program. Edit it and select a main program "
+"to continue."
 
 msgid "Edit"
+msgstr "Edit"
+
+msgid "Downloading data..."
+msgstr "Downloading data..."
+
+msgid "Back to period view"
+msgstr "Back to period view"
+
+msgid "Stop tracing"
+msgstr "Stop tracing"
+
+msgid "Tracing {{name}}, no connected TEIs found"
+msgstr "Tracing {{name}}, no connected TEIs found"
+
+msgid "Tracing {{name}}, {{number}} TEIs over 1 level of relationships"
+msgstr "Tracing {{name}}, {{number}} TEIs over 1 level of relationships"
+
+msgid "Tracing {{name}}, {{number}} TEIs over {{levels}} levels of relationships"
+msgstr "Tracing {{name}}, {{number}} TEIs over {{levels}} levels of relationships"
+
+msgid "Some relationships go beyond the last level."
+msgstr "Some relationships go beyond the last level."
+
+msgid "Could not load data. {{message}}"
+msgstr "Could not load data. {{message}}"
+
+msgid ""
+"Stopped after {{levels}} levels, the next level would make the graph larger "
+"than {{max}} TEIs."
 msgstr ""
+"Stopped after {{levels}} levels, the next level would make the graph larger "
+"than {{max}} TEIs."
+
+msgid "TEI {{id}} was not found, or you do not have access to it."
+msgstr "TEI {{id}} was not found, or you do not have access to it."
+
+msgid ""
+"Too many instances to draw ({{number}}). Select a shorter date range or a "
+"smaller organisation unit."
+msgstr ""
+"Too many instances to draw ({{number}}). Select a shorter date range or a "
+"smaller organisation unit."
+
+msgid ""
+"Showing {{shown}} of {{total}} instances in {{program}}. Select a shorter "
+"date range or a smaller organisation unit."
+msgstr ""
+"Showing {{shown}} of {{total}} instances in {{program}}. Select a shorter "
+"date range or a smaller organisation unit."
+
+msgid ""
+"{{number}} related instances could not be loaded, for example because you "
+"do not have access to them."
+msgstr ""
+"{{number}} related instances could not be loaded, for example because you "
+"do not have access to them."
+
+msgid ""
+"No relationships found for the selected enrollment period and organisation "
+"unit."
+msgstr ""
+"No relationships found for the selected enrollment period and organisation "
+"unit."
+
+msgid "All visualizations"
+msgstr "All visualizations"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Yes"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Copied"
+msgstr "Copied"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Enrolled in {{program}} on {{date}}"
+msgstr "Enrolled in {{program}} on {{date}}"
+
+msgid "Enrolled on {{date}}"
+msgstr "Enrolled on {{date}}"
+
+msgid "Could not load the TEI details"
+msgstr "Could not load the TEI details"
+
+msgid "Connections ({{number}})"
+msgstr "Connections ({{number}})"
+
+msgid "Show less"
+msgstr "Show less"
+
+msgid "+{{number}} more"
+msgstr "+{{number}} more"
+
+msgid "Not connected to other TEIs"
+msgstr "Not connected to other TEIs"
+
+msgid "Cluster of {{number}} TEIs"
+msgstr "Cluster of {{number}} TEIs"
+
+msgid "Show details"
+msgstr "Show details"
+
+msgid "Zoom to cluster"
+msgstr "Zoom to cluster"
+
+msgid "Trace all connections"
+msgstr "Trace all connections"
+
+msgid "An unknown error occurred!"
+msgstr "An unknown error occurred!"
+
+msgid "Enrolled programs"
+msgstr "Enrolled programs"
+
+msgid "Open in Capture"
+msgstr "Open in Capture"
+
+msgid "Hide"
+msgstr "Hide"
+
+msgid "Main program, related, outside the filter"
+msgstr "Main program, related, outside the filter"
+
+msgid "Enrolled in other program"
+msgstr "Enrolled in other program"
+
+msgid "Image (PNG)"
+msgstr "Image (PNG)"
+
+msgid "Data files contain personal data"
+msgstr "Data files contain personal data"
+
+msgid "TEIs (CSV)"
+msgstr "TEIs (CSV)"
+
+msgid "Relationships (CSV)"
+msgstr "Relationships (CSV)"
+
+msgid "Export"
+msgstr "Export"
+
+msgid "TEI ID"
+msgstr "TEI ID"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Relationships"
+msgstr "Relationships"
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "Cluster size"
+msgstr "Cluster size"
+
+msgid "Relationship ID"
+msgstr "Relationship ID"
+
+msgid "Relationship type"
+msgstr "Relationship type"
+
+msgid "From TEI ID"
+msgstr "From TEI ID"
+
+msgid "From label"
+msgstr "From label"
+
+msgid "To TEI ID"
+msgstr "To TEI ID"
+
+msgid "To label"
+msgstr "To label"
+
+msgid "Not connected"
+msgstr "Not connected"
+
+msgid "1 hop"
+msgstr "1 hop"
+
+msgid "{{number}} hops"
+msgstr "{{number}} hops"
+
+msgid "Building relationship graph..."
+msgstr "Building relationship graph..."
+
+msgid "Male"
+msgstr "Male"
+
+msgid "Female"
+msgstr "Female"
+
+msgid "{{program}}, in the filter ({{number}})"
+msgstr "{{program}}, in the filter ({{number}})"
+
+msgid "{{program}}, related, outside the filter ({{number}})"
+msgstr "{{program}}, related, outside the filter ({{number}})"
+
+msgid "Other program"
+msgstr "Other program"
+
+msgid "Search by any attribute"
+msgstr "Search by any attribute"
+
+msgid "No TEI found"
+msgstr "No TEI found"
+
+msgid "Showing {{shown}} of {{total}} matches, type more to narrow down"
+msgstr "Showing {{shown}} of {{total}} matches, type more to narrow down"
+
+msgid "Organisation unit"
+msgstr "Organisation unit"
+
+msgid "No organisation unit selected"
+msgstr "No organisation unit selected"
+
+msgid "Could not load organisation units"
+msgstr "Could not load organisation units"
+
+msgid "Trace a person"
+msgstr "Trace a person"
+
+msgid "TEI UID"
+msgstr "TEI UID"
+
+msgid ""
+"Shows everyone connected to this TEI, through any relationship type, "
+"ignoring the date range and organisation unit."
+msgstr ""
+"Shows everyone connected to this TEI, through any relationship type, "
+"ignoring the date range and organisation unit."
+
+msgid "A UID has 11 letters and digits and starts with a letter"
+msgstr "A UID has 11 letters and digits and starts with a letter"
+
+msgid "Relationship levels (hops)"
+msgstr "Relationship levels (hops)"
+
+msgid "All levels"
+msgstr "All levels"
+
+msgid "Trace"
+msgstr "Trace"
+
+msgid "Enrollment start date"
+msgstr "Enrollment start date"
+
+msgid "Enrollment end date"
+msgstr "Enrollment end date"
+
+msgid "End date must be after the start date"
+msgstr "End date must be after the start date"
+
+msgid "Update"
+msgstr "Update"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Select a date range and an organisation unit, then click Update to begin"
+msgstr "Select a date range and an organisation unit, then click Update to begin"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Previous step"
+msgstr "Previous step"
+
+msgid "Timeline"
+msgstr "Timeline"
+
+msgid "Next step"
+msgstr "Next step"
+
+msgid "Enrolled by {{date}}"
+msgstr "Enrolled by {{date}}"
+
+msgid "{{shown}} of {{total}} TEIs"
+msgstr "{{shown}} of {{total}} TEIs"
+
+msgid "Playback speed"
+msgstr "Playback speed"
+
+msgid "Close timeline"
+msgstr "Close timeline"
+
+msgid "Available when the graph is ready"
+msgstr "Available when the graph is ready"
+
+msgid "Not enough enrollment dates for a timeline"
+msgstr "Not enough enrollment dates for a timeline"
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "Relationship Tracing"

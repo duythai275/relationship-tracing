@@ -1,0 +1,43 @@
+.legend {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+
+    display: grid !important;
+    grid-row-gap: 16px;
+    padding: 16px;
+}
+
+.leg-item {
+    display: grid;
+    grid-template-columns: 20px auto;
+    grid-column-gap: 5px;
+    line-height: 20px;
+}
+
+.leg-item-symbol-circle {
+    box-sizing: border-box;
+    border-radius: 500px;
+    height: 20px;
+    width: 20px;
+    text-align: center;
+}
+
+.symbol-border {
+    border: 1px solid #4e8ecc;
+}
+.leg-item-role {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    line-height: 14px;
+    color: #4a5768;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.leg-item-symbol-line {
+    height: 3px;
+    width: 20px;
+    margin-top: 9px;
+    border-radius: 2px;
+}

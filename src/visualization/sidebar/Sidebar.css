@@ -1,0 +1,34 @@
+.visualization-sidebar-text {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.org-unit-select {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.org-unit-select-label {
+    font-size: 14px;
+    color: #212934;
+}
+
+.org-unit-select-selected {
+    font-size: 13px;
+    color: #4a5768;
+}
+
+.org-unit-select-tree {
+    /* Leaves room for the TEI card below on small screens */
+    max-height: clamp(160px, 30vh, 300px);
+    overflow: auto;
+    padding: 4px;
+    border: 1px solid #a0adba;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.visualization-sidebar-content {
+    padding-top: 16px;
+}

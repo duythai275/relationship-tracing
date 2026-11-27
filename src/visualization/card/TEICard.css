@@ -1,0 +1,149 @@
+/* Card of the focused TEI, in the sidebar */
+.tei-card {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #e0e2e4;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tei-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tei-card-dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #4e8ecc;
+}
+
+.tei-card-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #212934;
+    overflow-wrap: anywhere;
+}
+
+.tei-card-program,
+.tei-card-stats {
+    font-size: 13px;
+    color: #4a5768;
+}
+
+.tei-card-stats {
+    display: flex;
+    flex-direction: column;
+}
+
+.tei-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tei-card-uid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #6e7a8a;
+}
+
+.tei-card-uid code {
+    font-family: Menlo, Consolas, monospace;
+}
+
+.tei-card-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #2b61b3;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.tei-card-link:hover {
+    text-decoration: underline;
+}
+
+.tei-card-error {
+    font-size: 12px;
+    color: #a10b0b;
+}
+
+.tei-card-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tei-card-heading {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4a5768;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.tei-card-rows {
+    display: grid;
+    grid-template-columns: minmax(80px, auto) 1fr;
+    gap: 2px 12px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.tei-card-rows dt {
+    color: #6e7a8a;
+}
+
+.tei-card-rows dd {
+    margin: 0;
+    color: #212934;
+    overflow-wrap: anywhere;
+}
+
+.tei-card-connections {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.tei-card-connections li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.tei-card-connection-line {
+    flex: none;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+.tei-card-connection-type {
+    flex: none;
+    color: #6e7a8a;
+}
+
+.tei-card-connection-name {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
